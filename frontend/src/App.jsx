@@ -101,7 +101,7 @@ function App() {
       if (type === 'pdf') files.forEach(f => formData.append('files', f)); 
       
       // We will create this new streaming endpoint in the backend next
-      const response = await fetch('http://127.0.0.1:8000/summarize/stream', {
+      const response = await fetch('https://nexus-backend-api-fhak.onrender.com/summarize/stream', {
         method: 'POST',
         body: formData,
       });
@@ -179,7 +179,7 @@ function App() {
       formData.append('document_text', extractedText || summary);
       formData.append('question', userMsg.text);
 
-      const response = await fetch('http://127.0.0.1:8000/chat', { method: 'POST', body: formData });
+      const response = await fetch('https://nexus-backend-api-fhak.onrender.com/chat', { method: 'POST', body: formData });
       const data = await response.json();
       
       if (response.ok) setChatHistory((prev) => [...prev, { role: 'ai', text: data.answer }]);
